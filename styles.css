@@ -42,7 +42,7 @@ h3 + table { margin-top: 10px }
 th, td { text-align: left; vertical-align: top; padding: 10px 24px 10px 0; border-bottom: 1px solid var(--rule); font-weight: 400 }
 th:last-child, td:last-child { padding-right: 0 }
 thead th { font-weight: 600; border-bottom: 1px solid var(--ink) }
-section > table tr:last-child, section > table tr:last-child > * { border-bottom: 0 !important }
+section > table tbody tr:last-child, section > table tbody tr:last-child > * { border-bottom: 0 !important }
 .spec { border-top: 1px solid var(--rule) }
 .spec th { width: 168px; color: var(--soft) }
 .wide th { width: 280px; color: var(--ink); font-weight: 500 }
