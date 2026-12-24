@@ -1,5 +1,116 @@
-body {
-    background-color: beige;
-    font-size: large;
-    font-family: 'Playfair Display', serif ;
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fff, #0e1116);
+  --ink: light-dark(#0b0b0c, #f5f6f7);
+  --soft: light-dark(#55585e, #b3b8c0);
+  --off: light-dark(#dcdee2, #333842);
+  --red: #e6261f;
+  --blue: #0a5cff;
+  --amber: #ffb400;
+  --green: #00a05a;
 }
+:root[data-theme=light] { color-scheme: light }
+:root[data-theme=dark] { color-scheme: dark }
+
+*, ::before, ::after { box-sizing: border-box; min-width: 0 }
+html { scroll-behavior: smooth }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 Figtree, "Segoe UI", system-ui, sans-serif; overflow-x: clip }
+a { color: inherit }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px }
+h1, h2, h3, p, dl, dd, ol, ul, figure { margin: 0 }
+h1, h2 { font-weight: 800; line-height: 1.05; letter-spacing: -.02em; text-wrap: balance }
+h1 { font-size: clamp(36px, 4.6vw, 60px) }
+h2 { font-size: clamp(32px, 4vw, 48px) }
+h3 { font-size: 20px; line-height: 1.25; font-weight: 800 }
+p { max-width: 66ch }
+
+.skip { position: absolute; left: -999px }
+.skip:focus { left: 16px; top: 8px; z-index: 2; background: var(--bg); padding: 8px 12px }
+.band { padding: clamp(48px, 7vw, 96px) max(5vw, 16px) }
+.wrap, nav { max-width: 1240px; margin-inline: auto }
+.wrap { display: grid; gap: 32px }
+.red { background: var(--red); color: #fff }
+.blue { background: var(--blue); color: #fff }
+.amber { background: var(--amber); color: #0b0b0c }
+.end { background: #0b0b0c; color: #fff }
+.rule { border-top: 6px solid var(--ink) }
+
+header.band { padding-block: 12px }
+nav { display: flex; flex-wrap: wrap; column-gap: 24px; align-items: center }
+nav a { text-decoration: none; font-weight: 600; min-height: 44px; display: flex; align-items: center }
+nav a:hover { text-decoration: underline; text-underline-offset: 5px }
+nav .me { font-weight: 800; margin-right: auto }
+
+.hero { padding-block: clamp(16px, 3vw, 40px) clamp(48px, 6vw, 80px) }
+.hero .wrap { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 72px); align-items: center }
+.intro { display: grid; gap: 18px }
+.go { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px }
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border: 2px solid var(--ink); background: var(--ink); color: var(--bg); font-weight: 600; text-decoration: none; border-radius: 24px }
+.btn.line { background: none; color: inherit }
+.btn:hover { text-decoration: underline; text-underline-offset: 4px }
+.end .btn { border-color: #fff; background: #fff; color: #0b0b0c }
+.end .btn.line { background: none; color: #fff }
+
+.ntt svg { display: block; width: 100%; overflow: visible }
+.ntt path { fill: none; stroke-linecap: round; transition: stroke .25s }
+.ntt circle { fill: var(--bg); stroke: var(--ink); stroke-width: 3 }
+.ntt text { fill: var(--ink); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums }
+.ntt [role=button] { cursor: pointer }
+.ntt [role=button] rect { fill: var(--ink) }
+.ntt [role=button] text { fill: var(--bg) }
+.ntt [role=button]:focus { outline: none }
+.ntt [role=button]:focus-visible rect { stroke: var(--blue); stroke-width: 4 }
+figcaption { margin-top: 16px; font-size: 15px; color: var(--soft); max-width: 62ch }
+.tap { color: var(--ink); font-weight: 600 }
+
+.lede { font-size: clamp(18px, 1.7vw, 21px); line-height: 1.45; max-width: 60ch }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px clamp(32px, 6vw, 88px) }
+.two > div { display: grid; gap: 16px; align-content: start }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(24px, 4vw, 56px) }
+.three article { display: grid; gap: 10px; align-content: start; border-top: 4px solid var(--red); padding-top: 16px }
+.three article:nth-child(2) { border-color: var(--blue) }
+.three article:nth-child(3) { border-color: var(--green) }
+.note, .meta { font-size: 15px; line-height: 1.5 }
+.three .meta, .rule .meta { color: var(--soft) }
+.rule h3 { margin-top: 12px }
+
+dl { display: grid; gap: 18px }
+dt { font-size: clamp(32px, 3.6vw, 46px); font-weight: 800; line-height: 1.05; letter-spacing: -.02em; font-variant-numeric: tabular-nums }
+dd { max-width: 40ch }
+.story { display: grid; gap: 10px; align-content: start; background: #0b0b0c; color: #fff; padding: clamp(20px, 3vw, 32px) }
+.story p { max-width: 74ch }
+
+.lat { display: grid; gap: 18px }
+.lat h4 { margin: 0 0 6px; font-size: 16px }
+.lat .r { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 10px; align-items: center; margin-top: 4px }
+.lat .t { display: flex; align-items: center; gap: 8px; font-weight: 600; font-variant-numeric: tabular-nums }
+.lat i { height: 20px; background: #fff; flex: none }
+
+.stack { list-style: none; padding: 0; display: grid; gap: 6px }
+.stack li { background: #fff; color: #0b0b0c; padding: 16px 18px }
+.stack b { display: block }
+.stack .port { background: none; color: #fff; border: 2px solid #fff; padding: 10px 16px; font-weight: 600 }
+.mods { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; max-width: 420px }
+.mods i { aspect-ratio: 1; border: 2px solid #fff }
+.mods .ok { background: #fff }
+
+.pipe { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 24px }
+.pipe li { position: relative; border-top: 8px solid #0b0b0c; padding-top: 24px; font-size: 15px; line-height: 1.4 }
+.pipe li::before { content: ""; position: absolute; top: -17px; left: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--amber); border: 6px solid #0b0b0c }
+.pipe li::after { content: ""; position: absolute; top: -8px; left: 100%; width: 24px; height: 8px; background: #0b0b0c }
+.pipe li:last-child::after { display: none }
+.pipe b { display: block; font-size: 16px }
+
+.plain { list-style: none; padding: 0; display: grid; gap: 14px }
+.plain b { display: block }
+
+@media (max-width: 900px) {
+  .hero .wrap, .two, .three { grid-template-columns: minmax(0, 1fr) }
+  .pipe { grid-template-columns: minmax(0, 1fr); gap: 0 }
+  .pipe li { border-top: 0; border-left: 8px solid #0b0b0c; margin-left: 9px; padding: 0 0 20px 26px }
+  .pipe li::before { top: 0; left: -17px }
+  .pipe li::after { display: none }
+  .pipe li:last-child { border-color: transparent; padding-bottom: 0 }
+}
+@media (max-width: 420px) { nav { column-gap: 16px; font-size: 15px } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } .ntt path { transition: none } }
