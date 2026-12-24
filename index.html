@@ -1,9 +1,216 @@
-<html>
-    <head> Hello World </head>
-    <link rel="stylesheet" src="styles.css" >
-    <body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Naved Hasan</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Naved Hasan, FPGA and RTL design. ML-DSA signature accelerator, PCIe Gen3 endpoint and 1080p H.264 decoder. Seeking a summer 2027 internship.">
+<meta property="og:title" content="Naved Hasan: FPGA and RTL design">
+<meta property="og:description" content="ML-DSA signature accelerator, PCIe Gen3 endpoint and 1080p H.264 decoder.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231a1a1a'/%3E%3Cpath d='M10 23V9l12 14V9' stroke='%23fff' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to projects</a>
 
+<header>
+  <div>
+    <h1>Naved Hasan</h1>
+    <p class="role">FPGA and RTL design. Electronics and communication engineering student</p>
+  </div>
+  <nav aria-label="Main">
+    <a href="#work">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
 
+<main>
+<section class="top">
+  <div>
+    <p class="lede">I design FPGA accelerators and digital IP in SystemVerilog, and take them through verification, timing closure and board bring-up.</p>
+    <p>My recent work covers post-quantum cryptography, PCIe and video decoding. I am looking for a summer 2027 internship and a full-time role from 2028, in FPGA design first, then RTL design and verification.</p>
+    <p class="links"><a href="mailto:naved15hasan@gmail.com">naved15hasan@gmail.com</a> <a href="https://www.linkedin.com/in/navedhasanumar">LinkedIn</a> <a href="https://github.com/Naved15Hasan">GitHub</a></p>
+  </div>
+  <dl class="facts">
+    <div><dt>Available</dt><dd>Internship, summer 2027<br>Full time, 2028</dd></div>
+    <div><dt>Current role</dt><dd>Hardware R&amp;D intern, SRM Group</dd></div>
+    <div><dt>Education</dt><dd>B.E. Electronics and Communication, 2024 to 2028</dd></div>
+    <div><dt>Core skills</dt><dd>SystemVerilog, UVM, Vivado, Vitis HLS</dd></div>
+    <div><dt>Location</dt><dd>Chennai, India</dd></div>
+  </dl>
+</section>
 
-        <script src="main.js" ></script>
-    </body>
+<section id="work">
+  <h2>Selected projects</h2>
+  <table class="stack">
+    <thead><tr><th>Project</th><th>Result</th><th>Platform</th><th>Role</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Project"><a href="#mldsa">ML-DSA signature accelerator</a></td><td data-l="Result">Signs in 154 µs at 150 MHz (ML-DSA-44)</td><td data-l="Platform">Artix-7, on board</td><td data-l="Role">Individual</td></tr>
+      <tr><td data-l="Project"><a href="#pcie">PCIe Gen3 endpoint IP</a></td><td data-l="Result">3,782 of 3,782 regression runs passing</td><td data-l="Platform">Simulation</td><td data-l="Role">Individual</td></tr>
+      <tr><td data-l="Project"><a href="#h264">1080p H.264 video decoder</a></td><td data-l="Result">41 to 50 FPS on film clips at 200 MHz</td><td data-l="Platform">ZCU102, on board</td><td data-l="Role">Team of two</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="mldsa" class="project">
+  <div class="side">
+    <h2>ML-DSA signature accelerator</h2>
+    <dl class="facts">
+      <div><dt>Role</dt><dd>Individual project</dd></div>
+      <div><dt>Status</dt><dd>In active development</dd></div>
+      <div><dt>Device</dt><dd>Nexys A7-100T (Artix-7)</dd></div>
+      <div><dt>Tools</dt><dd>SystemVerilog, Verilator, cocotb, Vivado, Python</dd></div>
+      <div><dt>Code</dt><dd>Available on request</dd></div>
+    </dl>
+  </div>
+  <div class="body">
+    <p class="lede">A hardware core for post-quantum digital signatures (FIPS 204). It handles key generation, signing and verification at all three security levels.</p>
+    <h3>Core latency on the board, 150 MHz</h3>
+    <table class="num">
+      <thead><tr><th>Level</th><th>KeyGen (µs)</th><th>Sign (µs)</th><th>Verify (µs)</th></tr></thead>
+      <tbody>
+        <tr><td>ML-DSA-44</td><td>44.9</td><td>154.0</td><td>47.6</td></tr>
+        <tr><td>ML-DSA-65</td><td>78.6</td><td>251.4</td><td>82.8</td></tr>
+        <tr><td>ML-DSA-87</td><td>139.2</td><td>346.7</td><td>145.5</td></tr>
+      </tbody>
+    </table>
+    <p class="note">From the on-chip cycle counter, with the public matrix regenerated for every job. Host transfer and message hashing are excluded. Signing is given at the FIPS 204 expected attempt count.</p>
+    <h3>Implementation and verification</h3>
+    <table class="spec">
+      <tbody>
+        <tr><th>Resources</th><td>34,492 LUTs, 21,647 flip-flops, 32 DSP blocks, 30 block RAMs</td></tr>
+        <tr><th>Architecture</th><td>Eight butterfly units, eight multiply-accumulate lanes and two Keccak cores</td></tr>
+        <tr><th>On the FPGA</th><td>1,421 NIST ACVP and Wycheproof vectors, with no mismatches</td></tr>
+        <tr><th>In simulation</th><td>330,000 random jobs against an independent implementation, with no mismatches</td></tr>
+      </tbody>
+    </table>
+    <h3>A bug that appeared only on the board</h3>
+    <p>One signature vector failed on the FPGA but passed in simulation. A rejected signing attempt had left its hint packet in the host FIFO, ahead of the accepted one. The testbench tapped the signal before that FIFO, so it never saw the fault. The FIFO now restarts on each new packet, and a regression test covers the case.</p>
+  </div>
+</section>
+
+<section id="pcie" class="project">
+  <div class="side">
+    <h2>PCIe Gen3 endpoint IP</h2>
+    <dl class="facts">
+      <div><dt>Role</dt><dd>Individual project</dd></div>
+      <div><dt>Status</dt><dd>Complete, verified in simulation</dd></div>
+      <div><dt>Interfaces</dt><dd>PIPE 4.4.1, AXI4-Stream</dd></div>
+      <div><dt>Tools</dt><dd>SystemVerilog, UVM, SVA, Synopsys VCS, Verilator</dd></div>
+      <div><dt>Code</dt><dd>Available on request</dd></div>
+    </dl>
+  </div>
+  <div class="body">
+    <p class="lede">A synthesizable endpoint controller, from the PIPE interface at the PHY to AXI4-Stream for user logic. It links at 2.5, 5 and 8 GT/s on one or four lanes.</p>
+    <h3>Architecture</h3>
+    <table class="spec">
+      <tbody>
+        <tr><th>Transaction layer</th><td>Ordering queues, completion tracking for 32 tags, configuration space, MSI</td></tr>
+        <tr><th>Data link layer</th><td>LCRC, Ack/Nak, 4 KB replay buffer, flow control</td></tr>
+        <tr><th>Physical layer</th><td>Link training, Gen3 equalization, 8b/10b and 128b/130b encoding, lane deskew</td></tr>
+      </tbody>
+    </table>
+    <h3>Verification</h3>
+    <table class="spec">
+      <tbody>
+        <tr><th>Testbench</th><td>190 UVM tests, 53 unit testbenches and bound SVA protocol checkers</td></tr>
+        <tr><th>Regression</th><td>3,782 runs with random seeds, all passing</td></tr>
+        <tr><th>Coverage</th><td>28 of 38 modules meet every target. The other ten have open items listed in the coverage report.</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Targets per module: 100% line, branch, FSM and assertion coverage, and 95% condition and toggle, after documented exclusions.</p>
+    <h3>Bugs found while closing coverage</h3>
+    <p>An Ack arriving during a replay could make the data link layer send packets twice. Separately, a one-cycle window could reissue a tag before its completion was recorded. Both were fixed before release.</p>
+  </div>
+</section>
+
+<section id="h264" class="project">
+  <div class="side">
+    <h2>1080p H.264 video decoder</h2>
+    <dl class="facts">
+      <div><dt>Role</dt><dd>Team of two</dd></div>
+      <div><dt>Status</dt><dd>Running on the board</dd></div>
+      <div><dt>Device</dt><dd>ZCU102 (Zynq UltraScale+)</dd></div>
+      <div><dt>Tools</dt><dd>Vitis HLS, RTL, Vivado, C</dd></div>
+    </dl>
+  </div>
+  <div class="body">
+    <p class="lede">A Constrained Baseline decoder with every decoding step in programmable logic. Video streams in over AXI DMA and leaves as 1080p60 HDMI.</p>
+    <h3>My contribution</h3>
+    <table class="spec">
+      <tbody>
+        <tr><th>Decoder blocks</th><td>CAVLC entropy decoding, inverse quantization and transform, motion compensation, in-loop deblocking filter, decoded picture buffer, output formatter</td></tr>
+        <tr><th>System</th><td>Pipeline redesigns, system integration including HDMI output, timing closure and board bring-up</td></tr>
+        <tr><th>Software</th><td>Linux user-space driver and player</td></tr>
+      </tbody>
+    </table>
+    <p class="note">My teammate wrote the first architecture, the HDMI transmitter and the remaining blocks. Standard tables and a few routines are based on the JM reference decoder.</p>
+    <h3>Results</h3>
+    <table class="spec">
+      <tbody>
+        <tr><th>Frame rate</th><td>41 to 50 FPS on 1080p film clips, measured on the board. Very high-bitrate streams run slower.</td></tr>
+        <tr><th>Timing</th><td>200 MHz, with timing met after routing</td></tr>
+        <tr><th>Resources</th><td>About 117,000 LUTs and 196 DSP blocks for the decoder</td></tr>
+        <tr><th>Correctness</th><td>Bit-exact in RTL simulation against FFmpeg. An earlier version was also checked against the JM reference decoder.</td></tr>
+      </tbody>
+    </table>
+    <h3>A bug that appeared only on the board</h3>
+    <p>Chroma was corrupted on the FPGA while RTL simulation passed. I traced it to sign extension on an address by simulating the post-route netlist.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Other projects</h2>
+  <table class="spec wide">
+    <tbody>
+      <tr><th>Real-time audio effects processor</th><td>Equalizer, delay, reverb and live convolution on a Raspberry Pi 4 running QNX 8.0, with 6 to 8 ms latency. Written in C.</td></tr>
+      <tr><th>AVPL Emulator</th><td>Team entry for the Jane Street Protocol Emulator ASIC competition, targeting Tiny Tapeout on a 130 nm process. Early stage.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="experience">
+  <h2>Experience and education</h2>
+  <table class="spec wide">
+    <tbody>
+      <tr><th>Dec 2025 to present</th><td><b>Hardware R&amp;D intern, SRM Group</b>, Directorate of Research, Chennai. I design and verify RTL modules and FPGA accelerators, close timing, and bring designs up on AMD FPGAs and SoCs. I also write specifications and mentor junior peers in Verilog.</td></tr>
+      <tr><th>2024 to 2028</th><td><b>B.E. Electronics and Communication Engineering</b>, SRM Easwari Engineering College, Chennai. CGPA 8.11 out of 10.</td></tr>
+      <tr><th>Leadership</th><td><b>Creative Head, IETE Student Forum.</b> Workshops, speaker sessions and exhibitions for more than 200 members.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Awards</h2>
+  <table class="spec wide">
+    <tbody>
+      <tr><th>Best Innovator, first place</th><td>SSN GreenHack 2.0, embedded system design and DSP</td></tr>
+      <tr><th>Best Implementation</th><td>Zyph Hackathon, FPGA accelerator design</td></tr>
+      <tr><th>First place, initial round</th><td>EUREKA, IIT Bombay, entrepreneurship competition</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Technical skills</h2>
+  <table class="spec wide">
+    <tbody>
+      <tr><th>Languages</th><td>SystemVerilog (UVM, SVA), Verilog, C, C++, Python</td></tr>
+      <tr><th>Design and verification</th><td>AMD Vivado and Vitis, Synopsys VCS, Verilator, cocotb, Yosys, MATLAB</td></tr>
+      <tr><th>Hardware</th><td>AMD FPGAs and SoCs, Raspberry Pi, STM32, ESP32</td></tr>
+    </tbody>
+  </table>
+</section>
+</main>
+
+<footer id="contact">
+  <h2>Contact</h2>
+  <p class="links"><a href="mailto:naved15hasan@gmail.com">naved15hasan@gmail.com</a> <a href="https://www.linkedin.com/in/navedhasanumar">LinkedIn</a> <a href="https://github.com/Naved15Hasan">GitHub</a></p>
+</footer>
+</body>
+</html>
