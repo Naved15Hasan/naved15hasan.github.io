@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <title>Naved Hasan</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Naved Hasan, FPGA and RTL design. Multi-context ML-DSA accelerator, PCIe Gen3 endpoint and 1080p H.264 decoder. Seeking a summer 2027 internship.">
+<meta name="description" content="Naved Hasan, FPGA and RTL design. ML-DSA signature accelerator, PCIe Gen3 endpoint and 1080p H.264 decoder. Seeking a summer 2027 internship.">
 <meta property="og:title" content="Naved Hasan: FPGA and RTL design">
-<meta property="og:description" content="Multi-context ML-DSA accelerator, PCIe Gen3 endpoint and 1080p H.264 decoder.">
+<meta property="og:description" content="ML-DSA signature accelerator, PCIe Gen3 endpoint and 1080p H.264 decoder.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231a1a1a'/%3E%3Cpath d='M10 23V9l12 14V9' stroke='%23fff' stroke-width='3' fill='none'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -50,7 +50,7 @@
   <table class="stack">
     <thead><tr><th>Project</th><th>Result</th><th>Platform</th><th>Role</th></tr></thead>
     <tbody>
-      <tr><td data-l="Project"><a href="#mldsa">Multi-context ML-DSA accelerator</a></td><td data-l="Result">Up to 1.57× peak throughput with two contexts</td><td data-l="Platform">Artix-7, on board</td><td data-l="Role">Individual</td></tr>
+      <tr><td data-l="Project"><a href="#mldsa">ML-DSA signature accelerator</a></td><td data-l="Result">Signs in 154 µs at 150 MHz (ML-DSA-44)</td><td data-l="Platform">Artix-7, on board</td><td data-l="Role">Individual</td></tr>
       <tr><td data-l="Project"><a href="#pcie">PCIe Gen3 endpoint IP</a></td><td data-l="Result">3,782 of 3,782 regression runs passing</td><td data-l="Platform">Simulation</td><td data-l="Role">Individual</td></tr>
       <tr><td data-l="Project"><a href="#h264">1080p H.264 video decoder</a></td><td data-l="Result">41 to 50 FPS on film clips at 200 MHz</td><td data-l="Platform">ZCU102, on board</td><td data-l="Role">Team of two</td></tr>
     </tbody>
@@ -59,46 +59,34 @@
 
 <section id="mldsa" class="project">
   <div class="side">
-    <h2>Multi-context ML-DSA accelerator</h2>
+    <h2>ML-DSA signature accelerator</h2>
     <dl class="facts">
       <div><dt>Role</dt><dd>Individual project</dd></div>
-      <div><dt>Status</dt><dd>Running on the board, in active development</dd></div>
+      <div><dt>Status</dt><dd>In active development</dd></div>
       <div><dt>Device</dt><dd>Nexys A7-100T (Artix-7)</dd></div>
       <div><dt>Tools</dt><dd>SystemVerilog, Verilator, cocotb, Vivado, Python</dd></div>
       <div><dt>Code</dt><dd>Available on request</dd></div>
     </dl>
   </div>
   <div class="body">
-    <p class="lede">A post-quantum signature core (FIPS 204) that runs two jobs at once. Two contexts share one set of compute engines, giving up to 1.57 times the peak throughput of the single-context build for 17% more LUTs and no extra DSP blocks.</p>
-    <h3>Peak throughput on the board, two contexts at 150 MHz</h3>
+    <p class="lede">A hardware core for post-quantum digital signatures (FIPS 204). It handles key generation, signing and verification at all three security levels.</p>
+    <h3>Core latency on the board, 150 MHz</h3>
     <table class="num">
-      <thead><tr><th>Operations per second</th><th>KeyGen</th><th>Sign</th><th>Verify</th></tr></thead>
+      <thead><tr><th>Level</th><th>KeyGen (µs)</th><th>Sign (µs)</th><th>Verify (µs)</th></tr></thead>
       <tbody>
-        <tr><td>ML-DSA-44</td><td>78,258</td><td>10,949</td><td>81,374</td></tr>
-        <tr><td>ML-DSA-65</td><td>41,979</td><td>7,903</td><td>55,009</td></tr>
-        <tr><td>ML-DSA-87</td><td>33,125</td><td>6,385</td><td>39,014</td></tr>
-        <tr><td>Gain over one context</td><td>1.14 to 1.51×</td><td>1.44 to 1.48×</td><td>1.47 to 1.57×</td></tr>
+        <tr><td>ML-DSA-44</td><td>44.9</td><td>154.0</td><td>47.6</td></tr>
+        <tr><td>ML-DSA-65</td><td>78.6</td><td>251.4</td><td>82.8</td></tr>
+        <tr><td>ML-DSA-87</td><td>139.2</td><td>346.7</td><td>145.5</td></tr>
       </tbody>
     </table>
-    <p class="note">Peak rates from an on-chip generator that repeats one job with the same key on both contexts. With one context signing and the other verifying, the gain is 1.21 to 1.24×.</p>
-    <h3>Latency of a single job</h3>
-    <table class="num">
-      <thead><tr><th>Microseconds</th><th>KeyGen</th><th>Sign, mean</th><th>Verify</th></tr></thead>
-      <tbody>
-        <tr><td>ML-DSA-44</td><td>45.0</td><td>155.3</td><td>47.7</td></tr>
-        <tr><td>ML-DSA-65</td><td>78.8</td><td>252.8</td><td>83.0</td></tr>
-        <tr><td>ML-DSA-87</td><td>139.6</td><td>354.4</td><td>146.0</td></tr>
-      </tbody>
-    </table>
-    <p class="note">Core latency measured on the board, with the public matrix regenerated for every job. Signing is the mean of 1,000 jobs. Message hashing, key and signature packing, and host transfer are excluded.</p>
+    <p class="note">From the on-chip cycle counter, with the public matrix regenerated for every job. Host transfer and message hashing are excluded. Signing is given at the FIPS 204 expected attempt count.</p>
     <h3>Implementation and verification</h3>
     <table class="spec">
       <tbody>
-        <tr><th>Architecture</th><td>One NTT unit with eight butterflies, an eight-lane multiplier and two Keccak cores, shared through an out-of-order arbiter</td></tr>
-        <tr><th>Signing</th><td>Speculative: the next attempt starts before the current one is accepted</td></tr>
-        <tr><th>Resources</th><td>40,327 LUTs, 24,433 flip-flops, 32 DSP blocks, 57 block RAMs</td></tr>
-        <tr><th>On the FPGA</th><td>1,421 NIST ACVP and Wycheproof vectors on each context, with no mismatches</td></tr>
-        <tr><th>In simulation</th><td>330,000 random jobs against an independent implementation, with no mismatches. 16,500 of them used the two-context build.</td></tr>
+        <tr><th>Resources</th><td>34,492 LUTs, 21,647 flip-flops, 32 DSP blocks, 30 block RAMs</td></tr>
+        <tr><th>Architecture</th><td>Eight butterfly units, eight multiply-accumulate lanes and two Keccak cores</td></tr>
+        <tr><th>On the FPGA</th><td>1,421 NIST ACVP and Wycheproof vectors, with no mismatches</td></tr>
+        <tr><th>In simulation</th><td>330,000 random jobs against an independent implementation, with no mismatches</td></tr>
       </tbody>
     </table>
     <h3>A bug that appeared only on the board</h3>
