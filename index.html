@@ -105,21 +105,21 @@
 <section class="band amber">
   <div class="wrap">
     <h2>1080p H.264 video decoder</h2>
-    <p class="lede">Compressed video in, HDMI out, with every decoding step in programmable logic on a ZCU102. It decodes Constrained Baseline streams at 40 to 50 frames per second.</p>
-    <p>I built this with a teammate, who wrote the first architecture and the remaining blocks. I built the six stages marked with a solid stop, the HDMI output, and the Linux driver and player. I also redesigned the pipeline several times, and took it through system integration, timing closure and board bring-up.</p>
+    <p class="lede">Compressed video in, HDMI out, with every decoding step in programmable logic on a ZCU102. On the board it plays Constrained Baseline film clips at 41 to 50 frames per second. Very high-bitrate streams run slower.</p>
+    <p>I built this with a teammate, who wrote the first architecture and the remaining blocks. I built the six stages marked with a solid stop, and the Linux user-space driver and player. I also redesigned the pipeline several times, and took it through system integration, timing closure and board bring-up.</p>
     <ol id="pipe" class="pipe"></ol>
     <div class="two">
       <dl>
         <div><dt>200 MHz</dt><dd>with timing closed on every clock domain</dd></div>
-        <div><dt>117k</dt><dd>LUTs (approximately) and 196 DSP blocks</dd></div>
-        <div><dt>Bit-exact</dt><dd>output against the JM reference decoder and FFmpeg</dd></div>
+        <div><dt>117k</dt><dd>LUTs (approximately) and 196 DSP blocks for the decoder itself</dd></div>
+        <div><dt>Bit-exact</dt><dd>in RTL simulation, against the JM reference decoder and FFmpeg</dd></div>
       </dl>
       <div class="story">
         <h3>Wrong colours, only in silicon</h3>
-        <p>Chroma was corrupted on the board while every simulation passed. I traced it to sign extension on an address by simulating the post-route netlist.</p>
+        <p>Chroma was corrupted on the board while RTL simulation passed. I traced it to sign extension on an address by simulating the post-route netlist.</p>
       </div>
     </div>
-    <p class="meta">Vitis HLS, RTL, Vivado, C. Two-person project, written from scratch. Video streams in over AXI DMA and leaves as 1080p60 HDMI with BT.709 colour.</p>
+    <p class="meta">Vitis HLS, RTL, Vivado, C. Two-person project. Standard tables and a few routines are based on the JM reference decoder. Video streams in over AXI DMA and leaves as 1080p60 HDMI with BT.709 colour.</p>
   </div>
 </section>
 
