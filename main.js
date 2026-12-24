@@ -82,13 +82,15 @@
 
   $('mods').innerHTML = Array.from({ length: 38 }, (_, i) => `<i${i < 28 ? ' class="ok"' : ''}></i>`).join('');
 
+  // The third field marks the stages Hasan built; the others are his teammate's.
   $('pipe').innerHTML = [
-    ['Parse', 'NAL units from the bitstream'],
-    ['Entropy decode', 'CAVLC'],
-    ['Transform', 'Inverse quantization and transform'],
-    ['Predict', 'Intra prediction and motion compensation'],
-    ['Deblock', 'Smooths block edges'],
-    ['Store', 'Frame buffers in PL DDR4'],
-    ['Display', 'BT.709 colour, 1080p60 HDMI'],
-  ].map(([name, what]) => `<li><b>${name}</b>${what}</li>`).join('');
+    ['Parse', 'NAL units from the bitstream', false],
+    ['Entropy decode', 'CAVLC', true],
+    ['Transform', 'Inverse quantization and transform', true],
+    ['Intra predict', 'From pixels in the same frame', false],
+    ['Motion', 'Motion compensation from earlier frames', true],
+    ['Deblock', 'In-loop filter', true],
+    ['Store', 'Decoded picture buffer', true],
+    ['Format', 'Output formatter', true],
+  ].map(([name, what, mine]) => `<li${mine ? ' class="mine"' : ''}><b>${name}</b>${what}</li>`).join('');
 }

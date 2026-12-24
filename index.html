@@ -65,7 +65,7 @@
       <h3>The bug simulation could not see</h3>
       <p>One signature test vector failed on the board and passed in simulation. A rejected signing attempt had left its hint packet in the host FIFO, ahead of the accepted one. The testbench tapped the signal before that FIFO, so it always saw the right answer. The FIFO now restarts on each new packet, and a regression test covers the case.</p>
     </div>
-    <p class="meta">SystemVerilog, Verilator, cocotb, Vivado, Python. In active development. Code available on request.</p>
+    <p class="meta">SystemVerilog, Verilator, cocotb, Vivado, Python. Individual project, in active development. Code available on request.</p>
   </div>
 </section>
 
@@ -98,7 +98,7 @@
       <h3>Coverage work that found real bugs</h3>
       <p>Closing coverage exposed two RTL faults. An Ack arriving during a replay could make the data link layer send packets twice, and a one-cycle window could reissue a tag before its completion was recorded. Both were fixed before release.</p>
     </div>
-    <p class="meta">SystemVerilog, UVM, SVA, Synopsys VCS, Verilator. Complete and verified in simulation. Code available on request.</p>
+    <p class="meta">SystemVerilog, UVM, SVA, Synopsys VCS, Verilator. Individual project, complete and verified in simulation. Code available on request.</p>
   </div>
 </section>
 
@@ -106,6 +106,7 @@
   <div class="wrap">
     <h2>1080p H.264 video decoder</h2>
     <p class="lede">Compressed video in, HDMI out, with every decoding step in programmable logic on a ZCU102. It decodes Constrained Baseline streams at 40 to 50 frames per second.</p>
+    <p>I built this with a teammate, who wrote the first architecture and the remaining blocks. I built the six stages marked with a solid stop, redesigned the pipeline several times, and took it through system integration, timing closure and board bring-up.</p>
     <ol id="pipe" class="pipe"></ol>
     <div class="two">
       <dl>
@@ -118,7 +119,7 @@
         <p>Chroma was corrupted on the board while every simulation passed. Simulating the post-route netlist traced it to sign extension on an address.</p>
       </div>
     </div>
-    <p class="meta">Vitis HLS, RTL, Vivado, C. Includes the Linux user-space driver and player, which stream video over AXI DMA.</p>
+    <p class="meta">Vitis HLS, RTL, Vivado, C. Two-person project. Includes BT.709 colour conversion, 1080p60 HDMI output, and a Linux driver and player that stream video over AXI DMA.</p>
   </div>
 </section>
 
@@ -133,7 +134,7 @@
       </article>
       <article>
         <h3>Serial protocol IP</h3>
-        <p>Configurable I3C, I2C, SPI and I2S cores with AXI4-Lite registers and drivers, run on Artix-7, Zynq-7000 and ZCU102 boards.</p>
+        <p>Configurable I3C, I2C and SPI cores with AXI4-Lite registers and drivers, run on Artix-7, Zynq-7000 and ZCU102 boards.</p>
         <p class="meta">SystemVerilog, cocotb, SystemRDL</p>
       </article>
       <article>
