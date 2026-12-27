@@ -1,7 +1,10 @@
-:root { color-scheme: light; --bg: #fff; --ink: #1a1a1a; --soft: #595959; --rule: #d6d6d6; --line: #9a9a9a }
-/* Follows the visitor's device setting. Softer than pure black and white, to be easy on the eyes. */
+:root { color-scheme: light; --bg: #fff; --ink: #1a1a1a; --soft: #595959; --rule: #d6d6d6; --line: #8f8f8f }
+/* Dark follows the visitor's device setting unless they pick a theme with the corner button. */
 @media screen and (prefers-color-scheme: dark) {
-  :root { color-scheme: dark; --bg: #18191b; --ink: #dededb; --soft: #a2a29e; --rule: #34363a; --line: #74746f }
+  :root:not([data-theme=light]) { color-scheme: dark; --bg: #18191b; --ink: #dededb; --soft: #a2a29e; --rule: #34363a; --line: #74746f }
+}
+@media screen {
+  :root[data-theme=dark] { color-scheme: dark; --bg: #18191b; --ink: #dededb; --soft: #a2a29e; --rule: #34363a; --line: #74746f }
 }
 *, ::before, ::after { box-sizing: border-box; min-width: 0 }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100% }
@@ -17,6 +20,12 @@ a:hover { text-decoration-color: currentColor }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px }
 .skip { position: absolute; left: -999px }
 .skip:focus { left: 16px; top: 8px; background: var(--bg) }
+
+#theme { position: absolute; top: 0; right: 0; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--line); cursor: pointer }
+#theme[hidden] { display: none }
+#theme svg { display: block; width: 14px; height: 14px; margin: auto }
+#theme:hover, #theme:focus-visible { color: var(--ink) }
+#theme:focus-visible { outline-offset: -6px }
 
 header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 32px; padding: 48px 0 20px; border-bottom: 2px solid var(--ink) }
 .role { color: var(--soft) }
@@ -70,4 +79,4 @@ section > table tbody tr:last-child, section > table tbody tr:last-child > * { b
   .stack td::before { content: attr(data-l); color: var(--soft); font-weight: 400 }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
-@media print { nav, .skip { display: none } body { font-size: 10pt; padding: 0 } section { padding: 14pt 0 } tr, h3 { break-inside: avoid; break-after: avoid } }
+@media print { nav, .skip, #theme { display: none } body { font-size: 10pt; padding: 0 } section { padding: 14pt 0 } tr, h3 { break-inside: avoid; break-after: avoid } }
